@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent demos by industry</title>
+<meta name="description" content="Five interactive demos of AI agents for small businesses, each with a made-up business: a salon booking assistant, dental appointment reminders, a travel agency enquiry bot, a property lead qualifier and a playable voice receptionist call with a live transcript. Visitors chat in a phone mock-up or play a sample call and see what the owner receives. Dark space background with frosted glass panels, like a mission-control dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05080a;--ink:#eef4f2;--soft:#9aaba7;--dim:#6b7c78;--glass:rgba(22,32,34,.55);--glass2:rgba(255,255,255,.05);--edge:rgba(255,255,255,.11);--acc:#3fe0b3;--acc2:#7cc4ff;--wa:#0f2a26;--wa2:#3fe0b3;--chat:#0b1416;--in:#1b2a2d;--out:#0f4d3f;--hl:rgba(63,224,179,.14)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 60px rgba(0,0,0,.45)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:8px;padding:2px 8px;font:500 12px "Geist Mono",monospace;color:var(--soft);background:var(--glass2)}
+.pill.on{color:var(--acc);border-color:rgba(63,224,179,.35)}
+.pill.on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.topbar{position:sticky;top:12px;z-index:20;padding:0 12px}
+.topbar .glass{display:flex;align-items:center;gap:16px;padding:8px 8px 8px 16px;border-radius:16px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;color:var(--ink)}
+.brand i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:600 13px "Geist Mono",monospace;font-style:normal;background:radial-gradient(circle at 30% 30%,#7cf5d2,#127a5f);color:#02150f}
+.topbar .btn{margin-left:auto;min-height:40px;font-size:15px;padding:0 16px}
+header{padding:44px 16px 0}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.04;margin:14px 0 12px;font-weight:500;letter-spacing:-.02em}
+header p{margin:0 0 26px;max-width:640px;color:var(--soft);font-size:18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tabs button{flex:none;font:500 15px Geist,sans-serif;border:1px solid var(--edge);border-radius:12px;padding:10px 16px;min-height:44px;background:var(--glass2);color:var(--soft);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#03241a}
+main{padding:28px 16px 60px}
+.view{display:none;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:36px;align-items:start}
+.view.on{display:grid}
+@media(max-width:860px){.view.on{grid-template-columns:minmax(0,1fr)}}
+.view>div:first-child{background:var(--glass);border:1px solid var(--edge);border-radius:20px;padding:28px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.12;margin:0 0 12px;font-weight:500;letter-spacing:-.02em}
+.lead{color:var(--soft);max-width:600px;margin:0 0 18px}
+dl.case{margin:0;border-top:1px solid var(--edge)}
+dl.case div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--edge)}
+@media(max-width:520px){dl.case div{grid-template-columns:minmax(0,1fr);gap:2px}}
+dt{font:500 13px "Geist Mono",monospace;color:var(--acc);padding-top:2px}dd{margin:0;color:var(--ink)}
+.note{font-size:13px;color:var(--dim)}
+.card{background:rgba(0,0,0,.3);border:1px solid rgba(63,224,179,.3);border-radius:16px;padding:16px 18px;margin-top:20px}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--edge);vertical-align:top}th{color:var(--soft);font-weight:500}
+tr.new td{background:var(--hl)}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;border-radius:6px;padding:1px 9px;font:600 12px "Geist Mono",monospace}
+.hot{background:#ff6b5b;color:#2a0905}.warm{background:#ffc35c;color:#2a1a02}.cold{background:#5d7f92;color:#fff}.ok{background:var(--acc);color:#03241a}.wait{background:rgba(255,255,255,.12);color:var(--ink)}
+.phone{border:1px solid var(--edge);border-radius:32px;overflow:hidden;background:var(--chat);height:660px;display:flex;flex-direction:column;box-shadow:0 0 0 8px rgba(255,255,255,.04),0 30px 80px rgba(0,0,0,.6);max-width:390px;width:100%;justify-self:center}
+.bar{background:linear-gradient(180deg,#123a33,#0d2a25);color:#fff;padding:14px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--edge)}
+.av{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7cf5d2,#127a5f);color:#02150f;display:grid;place-items:center;font-weight:700;flex:none}
+.bar small{display:block;color:var(--acc);font-size:12px}
+.log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:84%;padding:7px 11px;border-radius:12px;font-size:15px;white-space:pre-line;border:1px solid var(--edge)}
+.m.b{background:var(--in);align-self:flex-start;border-bottom-left-radius:4px}.m.u{background:var(--out);align-self:flex-end;border-color:rgba(63,224,179,.3);border-bottom-right-radius:4px}
+.m.sys{align-self:center;background:var(--hl);color:var(--acc);font-size:12px;max-width:92%;text-align:center;border-color:rgba(63,224,179,.3);font-family:"Geist Mono",monospace}
+.m time{display:block;text-align:right;font-size:11px;opacity:.5}
+.opt{background:rgba(0,0,0,.25);border:1px solid var(--edge);border-radius:8px;padding:6px 8px;margin-top:6px;font-size:14px;white-space:normal}
+.opt b{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 8px}
+.chips button{border:1px solid rgba(63,224,179,.35);background:transparent;color:var(--acc);border-radius:999px;padding:6px 12px;font:14px Geist,sans-serif;min-height:36px;cursor:pointer}
+.chips button:hover{background:var(--hl)}
+form.send{display:flex;gap:8px;padding:8px 10px 12px;border-top:1px solid var(--edge)}
+form.send input{flex:1;border:1px solid var(--edge);border-radius:999px;padding:10px 14px;font:16px Geist,sans-serif;background:rgba(255,255,255,.05);color:var(--ink)}
+.btn,form.send button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--edge);border-radius:12px;background:var(--glass2);color:var(--ink);font:600 15px Geist,sans-serif;min-height:44px;padding:0 18px;cursor:pointer;text-decoration:none}
+.btn.go,form.send button{background:var(--acc);border-color:var(--acc);color:#03241a}
+form.send button{border-radius:50%;width:44px;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+ol.seq{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+ol.seq li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 12px;background:rgba(0,0,0,.25);border:1px solid var(--edge);border-radius:12px}
+ol.seq b{font:500 13px "Geist Mono",monospace;color:var(--acc)}
+@media(max-width:520px){ol.seq li{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* voice */
+.call{background:radial-gradient(circle at 50% 0%,#12302b,#070d0f 60%)}
+.call .top{padding:20px 16px 12px;text-align:center}
+.call .top small{color:var(--soft);font-size:13px}
+.call .top b{display:block;font-size:19px;font-weight:600;margin-top:2px}
+.call .clock{font:500 14px "Geist Mono",monospace;color:var(--acc);margin-top:4px}
+.orb{width:96px;height:96px;margin:12px auto 4px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#a8ffe6,#1fae86 45%,#0b4436 75%);box-shadow:0 0 40px rgba(63,224,179,.35);transition:transform .25s,box-shadow .25s}
+.orb::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(63,224,179,.35);opacity:0}
+.orb.ai{transform:scale(1.08);box-shadow:0 0 70px rgba(63,224,179,.65)}
+.orb.ai::after{animation:ring 1.2s ease-out infinite}
+.orb.c{background:radial-gradient(circle at 35% 30%,#d4ecff,#4f8fc4 45%,#1b3550 75%);box-shadow:0 0 50px rgba(124,196,255,.45)}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
+.who{text-align:center;font:500 12px "Geist Mono",monospace;color:var(--soft);min-height:18px}
+.vw{display:flex;align-items:center;justify-content:center;gap:3px;height:28px;margin:6px 24px 0}
+.vw i{width:4px;border-radius:2px;background:var(--acc);height:4px;opacity:.5;transition:height .12s}
+.prog{height:3px;margin:10px 16px 0;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.scen{display:flex;flex-wrap:wrap;gap:6px;padding:10px;justify-content:center}
+.scen button{border:1px solid var(--edge);background:rgba(255,255,255,.04);color:var(--ink);border-radius:999px;padding:6px 12px;font:13px Geist,sans-serif;min-height:36px;cursor:pointer}
+.scen button[aria-pressed=true]{background:var(--acc);color:#03241a;border-color:var(--acc)}
+.tr{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--edge)}
+.ln{font-size:15px}.ln span{display:block;font:500 12px "Geist Mono",monospace;color:var(--acc2)}.ln.ai span{color:var(--acc)}
+.ln.act{font:12px "Geist Mono",monospace;color:#ffd479;border-left:2px solid #ffd479;padding-left:8px}
+.ctl{display:flex;gap:8px;align-items:center;justify-content:center;padding:12px;border-top:1px solid var(--edge);flex-wrap:wrap}
+.ctl label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px;color:var(--soft)}
+.ctl input{width:20px;height:20px;accent-color:#3fe0b3}
+.wa-fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#04210f;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 6px rgba(37,211,102,.15)}
+.wa-fab svg{width:30px;height:30px}
+footer{border-top:1px solid var(--edge);padding:24px 16px 90px;text-align:center;font-size:14px;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.orb,.vw i,.prog i{transition:none}.orb.ai::after{animation:none}}
+
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="topbar"><div class="glass">
+  <a class="brand" href="index.html"><i>SD</i>Sufian Dildar</a>
+  <a class="btn go" href="index.html#contact">Get a free demo</a>
+</div></div>
+<header><div class="wrap">
+  <span class="pill on">Live demos</span>
+  <h1>AI agents for five kinds of business</h1>
+  <p>Pick an industry and try the agent as a customer would. Each demo shows what the customer sees and what the owner gets. Every business on this page is made up.</p>
+  <div class="tabs" role="tablist" aria-label="Industry">
+    <button role="tab" aria-selected="true" data-v="salon">Salon booking</button>
+    <button role="tab" aria-selected="false" data-v="dental">Dental reminders</button>
+    <button role="tab" aria-selected="false" data-v="travel">Travel enquiries</button>
+    <button role="tab" aria-selected="false" data-v="property">Property leads</button>
+    <button role="tab" aria-selected="false" data-v="voice">Voice receptionist</button>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section class="view on" id="v-salon">
+  <div>
+    <h2>Salon bookings straight from WhatsApp and Instagram</h2>
+    <p class="lead">Book a cut, ask what bridal makeup costs, or ask if Saturday is free. The salon is made up and its free times are generated live.</p>
+    <dl class="case">
+      <div><dt>The problem</dt><dd>Clients message late at night or while every chair is busy, and many book somewhere else before anyone replies.</dd></div>
+      <div><dt>What it does</dt><dd>Answers prices and hours, offers free times for each stylist, takes the booking and sends a reminder the day before.</dd></div>
+      <div><dt>What the owner gets</dt><dd>Every booking in the diary, the stylist told, and a review request sent after the visit.</dd></div>
+      <div><dt>Built with</dt><dd>WhatsApp Business or Instagram messaging, an AI model, Google Calendar or the salon's booking system, and n8n.</dd></div>
+    </dl>
+    <div class="card" id="salon-card" hidden><h3>What the salon sees</h3><div id="salon-out"></div></div>
+  </div>
+  <div class="phone" id="p-salon"></div>
+</section>
+
+<section class="view" id="v-dental">
+  <div>
+    <h2>Reminders that patients answer</h2>
+    <p class="lead">Missed appointments are empty chairs. Here the clinic's reminder has just arrived on a patient's WhatsApp. Confirm, move or cancel it and watch the clinic's list update.</p>
+    <dl class="case">
+      <div><dt>The problem</dt><dd>Patients forget, and the front desk spends the afternoon phoning people to confirm.</dd></div>
+      <div><dt>What it does</dt><dd>Sends a reminder the day before and two hours before, lets patients confirm, move or cancel with one reply, and offers a cancelled slot to the waiting list.</dd></div>
+      <div><dt>What the owner gets</dt><dd>Tomorrow's list with who has confirmed, fewer gaps, and a six-month recall message sent on its own.</dd></div>
+      <div><dt>Built with</dt><dd>WhatsApp Business messaging, the clinic's calendar or practice software, an AI model for free-text replies, and n8n.</dd></div>
+    </dl>
+    <ol class="seq">
+      <li><b>On booking</b><span>Confirmation with date, time, address and parking</span></li>
+      <li><b>Day before</b><span>Reminder with Confirm, Reschedule and Cancel</span></li>
+      <li><b>2 hours before</b><span>Short nudge to patients who haven't confirmed</span></li>
+      <li><b>After the visit</b><span>Thank-you and a review request</span></li>
+      <li><b>6 months later</b><span>Check-up recall with free times</span></li>
+    </ol>
+    <div class="card"><h3>Tomorrow's list at the clinic</h3><div class="scroll" id="dental-out"></div><p class="note">Sample patients, all made up.</p></div>
+  </div>
+  <div class="phone" id="p-dental"></div>
+</section>
+
+<section class="view" id="v-travel">
+  <div>
+    <h2>A travel agent that answers at midnight</h2>
+    <p class="lead">Ask for flights to Pakistan or an Umrah package. The assistant asks the questions an agent would, shows options and hands a ready-to-quote lead to a person.</p>
+    <dl class="case">
+      <div><dt>The problem</dt><dd>Fare enquiries arrive all evening, and the customer books with whoever answers first.</dd></div>
+      <div><dt>What it does</dt><dd>Collects route, dates and travellers in a quick chat, shows the agency's fare guide and offers to hold a seat.</dd></div>
+      <div><dt>What the owner gets</dt><dd>A complete enquiry with the customer's number, scored by how ready they are to book, so agents call the hottest first.</dd></div>
+      <div><dt>Built with</dt><dd>WhatsApp Business messaging, an AI model, the agency's own fare sheet, Google Sheets and n8n.</dd></div>
+    </dl>
+    <div class="card" id="travel-card" hidden><h3>What the agent receives</h3><div id="travel-out"></div></div>
+  </div>
+  <div class="phone" id="p-travel"></div>
+</section>
+
+<section class="view" id="v-property">
+  <div>
+    <h2>Every property lead answered in under a minute</h2>
+    <p class="lead">A buyer has just enquired about a listing on a property portal. Within a minute the agency's assistant messages them on WhatsApp, qualifies them and books a viewing. Answer as the buyer.</p>
+    <dl class="case">
+      <div><dt>The problem</dt><dd>Portal leads go cold in hours, and agents waste calls on people who are only browsing.</dd></div>
+      <div><dt>What it does</dt><dd>Replies at once, asks purpose, budget, timing and financing, and books a viewing or sends similar listings.</dd></div>
+      <div><dt>What the owner gets</dt><dd>A scored lead in the CRM with the reasons, so agents spend their time on buyers who are ready.</dd></div>
+      <div><dt>Built with</dt><dd>The portal's lead email or webhook, WhatsApp Business messaging, an AI model, the agency's CRM or Google Sheets, and n8n.</dd></div>
+    </dl>
+    <div class="card" id="prop-card" hidden><h3>What lands in the CRM</h3><div id="prop-out"></div></div>
+  </div>
+  <div class="phone" id="p-property"></div>
+</section>
+
+<section class="view" id="v-voice">
+  <div>
+    <h2>A phone receptionist that never misses a call</h2>
+    <p class="lead">Most callers who reach voicemail never leave a message. Pick a call and play it with sound on to hear how the AI receptionist handles it, then see the summary the owner gets.</p>
+    <dl class="case">
+      <div><dt>The problem</dt><dd>Calls come in while the team is busy, after hours or on weekends, and each missed call can be a lost job or patient.</dd></div>
+      <div><dt>What it does</dt><dd>Answers every call in a natural voice, gives safety steps in an emergency, quotes price ranges, books into the calendar and alerts the right person.</dd></div>
+      <div><dt>What the owner gets</dt><dd>A summary of every call by text and email, the booking already in the calendar and the caller already sent a confirmation.</dd></div>
+      <div><dt>Built with</dt><dd>A voice AI platform such as Vapi or Retell, a phone number, the business's calendar and n8n.</dd></div>
+    </dl>
+    <div class="card" id="voice-card" hidden><h3>Call summary sent to the owner</h3><div id="voice-out"></div><p style="margin:12px 0 0"><button class="btn" type="button" id="v-copy">Copy transcript</button> <span class="note" id="v-copied" aria-live="polite"></span></p></div>
+    <p class="note" style="margin-top:16px">These calls are written examples read by your browser's own voice. The live agent uses a far more natural AI voice and talks with real callers. AI and phone time costs roughly $0.10 to $0.25 a minute.</p>
+  </div>
+  <div class="phone call">
+    <div class="top"><small id="v-biz">Copperline Plumbing &amp; Heating</small><b id="v-title">Choose a call</b><div class="clock" id="v-clock">00:00</div></div>
+    <div class="orb" id="v-orb" aria-hidden="true"></div>
+    <div class="who" id="v-who">Ready</div>
+    <div class="vw" id="v-wave" aria-hidden="true"></div>
+    <div class="prog" aria-hidden="true"><i id="v-prog"></i></div>
+    <div class="scen" id="v-scen" role="group" aria-label="Sample calls"></div>
+    <div class="tr" id="v-tr" aria-live="polite"></div>
+    <div class="ctl"><button class="btn go" type="button" id="v-play">Play call</button><label><input type="checkbox" id="speak-on" checked> Sound</label></div>
+  </div>
+</section>
+
+</div></main>
+
+
+<a class="wa-fab" href="https://wa.me/923339376983" aria-label="Chat with Sufian on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></a>
+<footer>Demos by Sufian Dildar, who builds AI receptionists, websites and automations for small businesses. <a href="index.html">See his work and get a free demo</a>. Every business, person, price and listing on this page is made up for the demo.</footer>
+
+<script>
+{
+/* ---------- stars ---------- */
+(()=>{const c=document.getElementById("stars"),x=c.getContext("2d");if(!x)return;const R=Math.min(2,devicePixelRatio||1);function draw(){c.width=innerWidth*R;c.height=innerHeight*R;x.fillStyle="#05080a";x.fillRect(0,0,c.width,c.height);const g=x.createRadialGradient(c.width*.6,c.height*.2,0,c.width*.6,c.height*.2,c.width*.7);g.addColorStop(0,"rgba(40,70,70,.28)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,c.width,c.height);let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<Math.min(450,innerWidth*innerHeight/2800);i++){x.globalAlpha=.15+r()*.6;x.fillStyle="#fff";const z=r()<.06?1.6:.8;x.fillRect(r()*c.width,r()*c.height,z*R,z*R)}x.globalAlpha=1}draw();addEventListener("resize",draw)})();
+
+/* ---------- shared helpers ---------- */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const has=(t,w)=>w.some(x=>new RegExp("\\b"+x).test(t));
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MF=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function wall(tz){try{const o={};for(const p of new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()))o[p.type]=+p.value;return{y:o.year,m:o.month-1,d:o.day,h:o.hour%24,mi:o.minute}}catch(e){const n=new Date();return{y:n.getFullYear(),m:n.getMonth(),d:n.getDate(),h:n.getHours(),mi:n.getMinutes()}}}
+const fmt=t=>{const l=new Date(t);let h=l.getUTCHours(),m=l.getUTCMinutes(),ap=h>=12?"PM":"AM";h=h%12||12;return `${DN[l.getUTCDay()]} ${l.getUTCDate()} ${MN[l.getUTCMonth()]}, ${h}:${String(m).padStart(2,"0")} ${ap}`};
+const tm=t=>fmt(t).split(", ")[1];
+function slots(tz,hours,o){const w=wall(tz),out=[],taken=o.taken||new Set();for(let k=o.from||0;k<14;k++){const base=Date.UTC(w.y,w.m,w.d+k),hh=hours[new Date(base).getUTCDay()];if(!hh)continue;for(let t=hh[0]*60;t+(o.dur||30)<=hh[1]*60;t+=30){if(k===0&&t<w.h*60+w.mi+90)continue;const s=base+t*6e4;if(!taken.has(s))out.push(s)}}
+ if(o.day!=null)return out.filter(s=>new Date(s).getUTCDay()===o.day).filter((s,i,a)=>i%Math.max(1,Math.floor(a.length/4))===0).slice(0,o.n||4);
+ const st=Math.max(1,Math.floor(out.length/((o.n||4)*3))),p=[];for(let i=0;i<out.length&&p.length<(o.n||4);i+=st)p.push(out[i]);return p}
+const clock=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+function phone(id,name,sub,ph){const el=$(id);el.innerHTML=`<div class="bar"><div class="av">${name[0]}</div><div><b>${esc(name)}</b><small>${esc(sub)}</small></div></div><div class="log" aria-live="polite"></div><div class="chips"></div><form class="send"><input placeholder="${ph||"Message"}" autocomplete="off" aria-label="Message to ${esc(name)}" id="${id}-in"><button aria-label="Send">➤</button></form>`;
+ const log=el.querySelector(".log"),chips=el.querySelector(".chips"),st=el.querySelector("small");let handler=()=>{};
+ const add=(cls,txt,html)=>{const d=document.createElement("div");d.className="m "+cls;if(html)d.innerHTML=html;else d.textContent=txt;if(cls!=="sys"){const t=document.createElement("time");t.textContent=clock();d.append(t)}log.append(d);log.scrollTop=log.scrollHeight};
+ const api={bot:(t,h)=>add("b",t,h),sys:t=>add("sys",t),chips:l=>{chips.innerHTML=l.map(c=>`<button type="button">${esc(c)}</button>`).join("")},clear:()=>{log.innerHTML="";chips.innerHTML=""},on:f=>{handler=f},
+  say(t){t=t.trim();if(!t)return;add("u",t);chips.innerHTML="";st.textContent="typing…";setTimeout(()=>{st.textContent=sub;handler(t,t.toLowerCase())},600)}};
+ chips.addEventListener("click",e=>{if(e.target.tagName==="BUTTON")api.say(e.target.textContent)});
+ el.querySelector("form").addEventListener("submit",e=>{e.preventDefault();const i=el.querySelector("input");api.say(i.value);i.value=""});
+ return api}
+const num=t=>{const m=t.match(/^\s*(\d+)\b/);return m?+m[1]:0};
+
+/* ---------- 1. Salon ---------- */
+{
+const S={svc:[["Cut and blow-dry","£45",60],["Full head colour","from £85",120],["Keratin smoothing","£150",150],["Eyebrow threading","£8",15],["Party makeup","£60",60],["Bridal makeup and hair","from £350",180]],
+ staff:["Any stylist","Hina","Zara","Mehwish"],hours:{0:[11,17],2:[10,19],3:[10,19],4:[10,20],5:[10,19],6:[9,18]},tz:"Europe/London"};
+const c=phone("p-salon","Saffron & Silk Salon","replies instantly"),taken=new Set();let f={};
+const menu=()=>S.svc.map((s,i)=>`${i+1}. ${s[0]} (${s[1]})`).join("\n");
+const pick=t=>{const n=num(t);if(n>=1&&n<=6)return n-1;const k=[[["cut","blow","trim","hair"],0],[["colou?r","dye","highlight","balayage"],1],[["keratin","smooth"],2],[["thread","brow"],3],[["party","makeup","make-up"],4],[["bridal","wedding","bride","mehndi","walima"],5]];let r=-1;for(const[w,i]of k)if(has(t,w))r=i;return r};
+function start(){c.clear();f={};c.bot("Hi 👋 Welcome to Saffron & Silk Salon. I can share prices, check free times and book you in. What would you like?");c.chips(["Book a cut and blow-dry","Bridal makeup price","Anything free on Saturday?","Where are you?"])}
+function offer(){const sv=S.svc[f.svc],o={n:4,dur:sv[2],taken};if(f.sat)o.day=6;f.offer=slots(S.tz,S.hours,o);if(!f.offer.length){f.sat=false;f.offer=slots(S.tz,S.hours,{n:4,dur:sv[2],taken})}
+ f.st="slot";c.bot(`${f.sat?"Saturday has these times":"These times are free"} with ${f.who==="Any stylist"?"our team":f.who}:\n${f.offer.map((s,i)=>`${i+1}. ${fmt(s)}`).join("\n")}\nReply with a number.`);c.chips(f.offer.map((s,i)=>String(i+1)))}
+c.on((raw,t)=>{
+ if(has(t,["human","person","manager","owner","complain","call me"])){f={};c.bot("I've passed this to the salon team. Someone will reply here shortly.");return}
+ if(f.st==="svc"){const i=pick(t);if(i<0){c.bot(`Which service? Reply with a number:\n${menu()}`);return}f.svc=i;
+  if(i===5){f.st="bridal";c.bot("Congratulations! 💐 Bridal starts with a free trial consultation, where we plan the look and confirm the price. Would you like to book the consultation?");c.chips(["Yes, book it","Not yet"]);return}
+  f.st="who";c.bot(`${S.svc[i][0]}, ${S.svc[i][1]}, takes about ${S.svc[i][2]} minutes. Any stylist you prefer?`);c.chips(S.staff);return}
+ if(f.st==="bridal"){if(has(t,["yes","ok","sure","book","haan"])){f.svc=4;f.consult=true;f.who="Hina";f.st="slot";offer();return}f={};c.bot("No problem. Our bridal dates fill up early, so just message when you're ready and I'll check your date.");return}
+ if(f.st==="who"){const n=num(t);f.who=S.staff.find(s=>t.includes(s.toLowerCase()))||S.staff[n-1]||"Any stylist";offer();return}
+ if(f.st==="slot"){const s=f.offer[num(t)-1];if(s){f.slot=s;f.st="name";c.bot(`${fmt(s)} it is. What name should I book it under?`);return}if(!/[a-z]{3}/.test(t)){c.bot("Please reply with one of the numbers above.");return}}
+ if(f.st==="name"){taken.add(f.slot);const name=raw.slice(0,40),sv=f.consult?"Bridal trial consultation":S.svc[f.svc][0],who=f.who==="Any stylist"?"Zara":f.who;
+  c.bot(`You're booked ✅\n${sv}\n${fmt(f.slot)} with ${who}\nName: ${name}\nWe'll send a reminder the day before. Reply CANCEL to cancel free of charge up to 24 hours before.`);
+  $("salon-card").hidden=false;$("salon-out").innerHTML=`<div class="scroll"><table><tr><th>When</th><td>${esc(fmt(f.slot))}</td></tr><tr><th>Client</th><td>${esc(name)}</td></tr><tr><th>Service</th><td>${esc(sv)}</td></tr><tr><th>Stylist</th><td>${esc(who)}, told by WhatsApp</td></tr><tr><th>Booked</th><td>${clock()}, by the assistant</td></tr></table></div><p class="note">Added to the salon diary. Reminder set for the day before, review request set for after the visit.</p>`;
+  f={};c.chips(["Start again"]);return}
+ if(t==="start again"){start();return}
+ if(has(t,["saturday","sat\\b","weekend"])){f={st:"svc",sat:true};const i=pick(t);if(i>=0&&i!==5){f.svc=i;f.who="Any stylist";offer();return}c.bot(`Saturday is our busiest day, but let's check. Which service?\n${menu()}`);c.chips(["Cut and blow-dry","Eyebrow threading","Party makeup"]);return}
+ if(has(t,["book","appointment","free","available","slot","reserve"])){f={st:"svc"};const i=pick(t);if(i>=0){f.svc=i;if(i===5){f.st="bridal";c.bot("Congratulations! 💐 Bridal starts with a free trial consultation, where we plan the look and confirm the price. Would you like to book the consultation?");c.chips(["Yes, book it","Not yet"]);return}f.who="Any stylist";offer();return}c.bot(`Happy to book you in. Which service?\n${menu()}`);return}
+ if(has(t,["price","cost","how much","rate","kitne","charges"])){const i=pick(t);if(i>=0){c.bot(`${S.svc[i][0]} is ${S.svc[i][1]}${i===5?", and the trial consultation is free":""}. Would you like to book?`);f={st:"yes",svc:i};c.chips(["Yes please","Not now"]);return}c.bot(`Our prices:\n${menu()}`);return}
+ if(f.st==="yes"&&has(t,["yes","ok","sure","please","haan","book"])){const i=f.svc;f={st:"svc"};if(i===5){f.st="bridal";c.bot("Lovely. Would you like to book the free trial consultation?");c.chips(["Yes, book it","Not yet"]);return}f.svc=i;f.st="who";c.bot("Any stylist you prefer?");c.chips(S.staff);return}
+ if(has(t,["where","address","location","park"])){c.bot("We're on Stratford Road, Birmingham (demo address). There's free parking behind the salon after 6 PM and on Sundays.");return}
+ if(has(t,["hour","open","close","timing"])){c.bot("We're open Tuesday to Saturday from 10 AM (9 AM Saturdays), until 7 PM (8 PM Thursdays), and Sunday 11 AM to 5 PM. Closed Mondays.");return}
+ if(has(t,["deposit","cancel"])){c.bot("Bookings under £100 need no deposit. Bridal bookings take a £50 deposit after the trial. You can cancel free up to 24 hours before.");return}
+ if(has(t,["thank","shukriya"])){c.bot("You're welcome! See you soon.");return}
+ if(has(t,["hi","hello","hey","salam","asalam"])){c.bot("Hello! I can share prices, check free times or book you in. What would you like?");return}
+ c.bot("I can help with prices, free times, bookings, deposits and directions. If you'd rather talk to someone at the salon, just say so.")});
+start();
+}
+
+/* ---------- 2. Dental reminders ---------- */
+{
+const tz="Asia/Dubai",hours={0:[10,19],1:[10,21],2:[10,21],3:[10,21],4:[10,21],5:[14,21],6:[10,18]};
+const c=phone("p-dental","Harbor Smile Dental","clinic account");
+const w=wall(tz),tom=Date.UTC(w.y,w.m,w.d+1);let appt=tom+(16*60+30)*6e4,f={};
+const rows=()=>[["10:00 AM","Fatima R.","Check-up","ok","Confirmed"],["11:30 AM","Daniel K.","Filling","ok","Confirmed"],["2:00 PM","Priya S.","Whitening","wait","No reply yet"],["4:30 PM","Omar H. (you)","Check-up and cleaning",f.cls||"wait",f.lab||"Reminder sent"],["6:00 PM","Layla M.","Aligner consult","ok","Confirmed"]];
+function draw(){$("dental-out").innerHTML=`<table><tr><th>Time</th><th>Patient</th><th>Status</th></tr>${rows().map(r=>`<tr${r[1].includes("you")?' class="new"':""}><td>${r[0]}</td><td>${esc(r[1])}<br><span class="note">${r[2]}</span></td><td><span class="tag ${r[3]}">${esc(r[4])}</span></td></tr>`).join("")}</table>${f.extra?`<p class="note">${esc(f.extra)}</p>`:""}`}
+function start(){c.clear();f={};appt=tom+(16*60+30)*6e4;draw();c.sys("Sent automatically the day before");
+ c.bot(`Hi Omar 👋 This is a reminder from Harbor Smile Dental.\n\nCheck-up and cleaning\n${fmt(appt)}\nMarina Walk, Dubai Marina (demo address). Free parking in the building.\n\nReply:\n1 to confirm\n2 to reschedule\n3 to cancel`);c.chips(["1","2","3"])}
+function resched(){f.st="slot";f.offer=slots(tz,hours,{from:2,n:3,taken:new Set([appt])});c.bot(`No problem. These times are free:\n${f.offer.map((s,i)=>`${i+1}. ${fmt(s)}`).join("\n")}\nReply with a number, or tell me a day that suits you.`);c.chips(["1","2","3"])}
+c.on((raw,t)=>{
+ if(t==="start again"){start();return}
+ if(has(t,["human","person","reception","staff","call me"])){c.bot("I've asked our front desk to call you. They're in until 9 PM tonight.");f.cls="wait";f.lab="Asked for a call";draw();return}
+ if(f.st==="slot"){let s=f.offer[num(t)-1];if(!s){const d=DN.findIndex(x=>t.includes(x.toLowerCase()));if(d>=0){f.offer=slots(tz,hours,{from:1,day:d,n:3});c.bot(f.offer.length?`These ${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d]} times are free:\n${f.offer.map((s,i)=>`${i+1}. ${fmt(s)}`).join("\n")}\nReply with a number.`:"That day is full. Shall I show the next free times?");c.chips(f.offer.length?["1","2","3"]:["Show next free times"]);if(!f.offer.length)f.st="idle";return}c.bot("Please reply 1, 2 or 3, or name a day.");return}
+  appt=s;f={cls:"ok",lab:"Moved to "+fmt(s).replace(/, /," "),extra:"The 4:30 PM slot tomorrow was offered to 2 patients on the waiting list."};draw();c.bot(`Done ✅ Your check-up is now ${fmt(s)}. I've released your old time, and you'll get a reminder the day before.`);c.chips(["Start again"]);return}
+ if(f.st==="why"){f={cls:"cold",lab:"Cancelled",extra:"The 4:30 PM slot was offered to 2 patients on the waiting list. A rebooking message goes to Omar in 2 weeks."};draw();c.bot("Thanks for letting us know, and your appointment is cancelled with no charge. Would you like to pick a new time now?");c.chips(["Yes, rebook","No thanks"]);f.st="rebook";return}
+ if(f.st==="rebook"){if(has(t,["yes","ok","sure","rebook"])){resched();return}f={...f,st:""};c.bot("No problem. We'll check in with you in a couple of weeks. Take care!");c.chips(["Start again"]);return}
+ if(t==="1"||has(t,["confirm","yes","ok\\b","see you","coming","sure"])){f={cls:"ok",lab:"Confirmed"};draw();c.bot(`Thank you, you're confirmed for ${fmt(appt)}. Please bring your insurance card and Emirates ID. See you then!`);c.chips(["Start again"]);return}
+ if(t==="2"||has(t,["reschedul","move","change","another","later","different","next free"])){resched();return}
+ if(t==="3"||has(t,["cancel","can't come","cannot","not coming"])){f.st="why";c.bot("Sorry to hear that. May I ask why? It helps us improve.");c.chips(["Something came up","Feeling unwell","Found another clinic","Rather not say"]);return}
+ if(has(t,["late","running"])){f={cls:"wait",lab:"Running late"};draw();c.bot("Thanks for the heads-up. I've told the team. If you're more than 15 minutes late we may need to shorten the cleaning.");return}
+ if(has(t,["park","where","address"])){c.bot("We're at Marina Walk, Dubai Marina (demo address). Two hours of free parking in the building, validated at reception.");return}
+ c.bot("Reply 1 to confirm, 2 to reschedule or 3 to cancel. Or tell me what you need and I'll help.")});
+start();
+}
+
+/* ---------- 3. Travel ---------- */
+{
+const c=phone("p-travel","Bluecrest Travel","typically replies at once");let f={},lead={};
+const base={Lahore:520,Islamabad:545,Karachi:495},peak=[.1,0,0,.25,0,0,.35,.4,.15,0,0,.3];
+const w=wall("Europe/London"),months=[1,2,3,4].map(i=>MF[(w.m+i)%12]);
+function start(){c.clear();f={st:"type"};lead={};c.bot("Assalam o alaikum and hello 👋 This is Bluecrest Travel. What can I help you with?");c.chips(["Flights to Pakistan","Umrah package","Something else"])}
+function opts(){const mi=MF.indexOf(f.month),pk=peak[mi]||0,b=base[f.to]*(1+pk),pax=f.pax==="Family (2 adults, 2 children)"?3.5:f.pax==="2 adults"?2:1,r=n=>"£"+(Math.round(n/5)*5).toLocaleString("en-GB");
+ const o=[["Fastest","One short connection, about 10 hours",b*1.18],["Best value","One stop, about 13 hours",b],["Flexible","One stop, change dates for free",b*1.32]];
+ f.o=o;return o.map((x,i)=>`<div class="opt"><b>${i+1}. ${x[0]}: ${r(x[2])} per adult</b>${x[1]}${pax>1?`. About ${r(x[2]*pax)} for your group`:""}</div>`).join("")}
+function score(){return lead.hold?"hot":lead.when==="browsing"?"cold":"warm"}
+function card(){$("travel-card").hidden=false;const s=score();$("travel-out").innerHTML=`<div class="scroll"><table><tr><th>Customer</th><td>${esc(lead.name||"")}</td></tr><tr><th>Wants</th><td>${esc(lead.want)}</td></tr><tr><th>Travellers</th><td>${esc(lead.pax||"")}</td></tr><tr><th>Next step</th><td>${esc(lead.next)}</td></tr><tr><th>Score</th><td><span class="tag ${s}">${s[0].toUpperCase()+s.slice(1)}</span></td></tr></table></div><p class="note">Added to the agency's Google Sheet and sent to the agent on duty by WhatsApp. Fares on this page are a made-up guide, not live prices.</p>`}
+c.on((raw,t)=>{
+ if(t==="start again"){start();return}
+ if(has(t,["human","agent","person","call me","speak"])&&f.st!=="name"){c.bot("Of course. What's your name and number? An agent will call you back.");f.st="name";lead.want=lead.want||"Wants to talk to an agent";lead.next="Call back";return}
+ switch(f.st){
+ case "type":
+  if(has(t,["flight","ticket","fare"])){f.st="from";c.bot("Where are you flying from?");c.chips(["Manchester","London Heathrow","Birmingham","Leeds Bradford"]);return}
+  if(has(t,["umrah","hajj","makkah","mecca"])){f.st="um-month";c.bot("Umrah, wonderful. Which month are you thinking of?");c.chips(months);return}
+  f.st="other";c.bot("Sure. Tell me where you'd like to go, roughly when, and how many people.");return;
+ case "from":f.from=raw;f.st="to";c.bot("And where to?");c.chips(["Lahore","Islamabad","Karachi"]);return;
+ case "to":f.to=["Lahore","Islamabad","Karachi"].find(x=>t.includes(x.toLowerCase()))||"Lahore";f.st="month";c.bot("Which month do you want to travel?");c.chips(months);return;
+ case "month":f.month=MF.find(x=>t.includes(x.toLowerCase()))||months[0];f.st="pax";c.bot("How many travellers?");c.chips(["1 adult","2 adults","Family (2 adults, 2 children)"]);return;
+ case "pax":f.pax=raw;f.st="hold";lead={want:`Return flights ${f.from} to ${f.to}, ${f.month}`,pax:raw};c.bot(null,`Here's our fare guide for ${esc(f.to)} in ${esc(f.month)}, return with 2 bags:${opts()}<div class="note" style="margin-top:6px">Guide prices for this demo. An agent confirms the live fare.</div>Shall I ask an agent to hold one for you? Seats can be held free for 24 hours.`);c.chips(["Hold option 1","Hold option 2","Hold option 3","Just browsing"]);return;
+ case "hold":if(has(t,["brows","not now","later"])){lead.when="browsing";lead.next=f.o&&f.o[0][0]==="Umrah package"?"Send Umrah package offers":"Send a fare alert if prices drop";c.bot("No problem. I'll send you a message if fares drop. What's your name and number?")}else{const n=Math.min(3,num(t.replace(/\D+/,""))||1),um=f.o[0][0]==="Umrah package";lead.hold=true;lead.next=um?"Hold places and send the itinerary":`Hold option ${n} (${f.o[n-1][0]}) and confirm the live fare`;c.bot(um?"Lovely. What's your name and the best number for the agent?":`Great choice. What's your name and the best number for the agent to confirm option ${n}?`)}f.st="name";return;
+ case "um-month":f.month=MF.find(x=>t.includes(x.toLowerCase()))||months[0];f.st="um-nights";c.bot("How many nights?");c.chips(["7 nights","10 nights","14 nights"]);return;
+ case "um-nights":f.nights=num(t)||10;f.st="um-hotel";c.bot("Which hotels would you like?");c.chips(["Walking distance to the Haram","Budget with a shuttle bus"]);return;
+ case "um-hotel":f.hotel=has(t,["walk","near","close"])?"hotels within walking distance of the Haram":"budget hotels with a shuttle bus";f.st="um-pax";c.bot("How many people are travelling?");c.chips(["2 adults","4 adults","Family (2 adults, 2 children)"]);return;
+ case "um-pax":{const p=Math.round((/walking/.test(f.hotel)?1180:890)+f.nights*(/walking/.test(f.hotel)?55:28))/5*5;lead={want:`Umrah, ${f.month}, ${f.nights} nights, ${f.hotel}`,pax:raw};f.st="hold";f.o=[["Umrah package"]];
+  c.bot(null,`Our ${f.nights}-night package in ${esc(f.month)} with ${esc(f.hotel)} is <b>from £${p.toLocaleString("en-GB")} per person</b> sharing a room. It includes return flights, visa, hotels in Makkah and Madinah, and transfers.<div class="note" style="margin-top:6px">Guide price for this demo.</div>Would you like an agent to hold places for you?`);c.chips(["Yes, hold places","Just browsing"]);return}
+ case "other":lead={want:raw.slice(0,80),pax:"As in the message"};lead.next="Agent to send options";f.st="name";c.bot("Thanks, that's clear. What's your name and number? An agent will send you options within 15 minutes during opening hours.");return;
+ case "name":lead.name=raw.slice(0,50);if(f.o&&f.o[0][0]==="Umrah package"&&!lead.next)lead.next="Hold places and send the itinerary";c.bot(`Thanks, ${raw.split(/[ ,]/)[0]}! ${lead.hold||/hold/i.test(lead.next)?"An agent will confirm the hold with you shortly.":"You're all set."} We're open 9 AM to 9 PM, and I'm here any time.`);if(/hold/i.test(lead.next))lead.hold=true;card();f.st="done";c.chips(["Start again"]);return;
+ default:c.bot("Happy to help again. Type anything or tap Start again.");c.chips(["Start again"])}});
+start();
+}
+
+/* ---------- 4. Property ---------- */
+{
+const tz="Asia/Dubai",c=phone("p-property","Palmridge Properties","agent assistant");let f={},q={};
+const L={title:"2-bed apartment in Jumeirah Village Circle",price:"AED 1.35M"};
+function start(){c.clear();f={st:0};q={};$("prop-card").hidden=true;c.sys(`New enquiry from a property portal: Aisha, ${L.title}, ${L.price}. Reply sent 52 seconds later.`);
+ c.bot(`Hi Aisha 👋 This is the assistant at Palmridge Properties. Thanks for your enquiry about the ${L.title} at ${L.price}.\n\nQuick question so we send you the right homes: is it to live in or to invest?`);c.chips(["To live in","To invest","Just looking"])}
+const Q=[["purpose",null],["budget","What budget are you working with?",["Under AED 1.2M","AED 1.2M to 1.6M","Over AED 1.6M"]],["when","When would you like to move or buy?",["This month","In 1 to 3 months","Later this year","Just researching"]],["fin","How are you planning to pay?",["Cash","Mortgage, pre-approved","Will need a mortgage"]]];
+function rate(){let p=0,why=[];if(/month/i.test(q.when)&&!/3/.test(q.when)){p+=3;why.push("buying this month")}else if(/3/.test(q.when)){p+=2;why.push("buying within 3 months")}else why.push(/research/i.test(q.when)?"only researching":"buying later this year");
+ if(/cash|pre-approved/i.test(q.fin)){p+=2;why.push(/cash/i.test(q.fin)?"cash buyer":"mortgage pre-approved")}else why.push("needs a mortgage");if(/1\.2M to 1\.6M/.test(q.budget)){p+=1;why.push("budget fits the listing")}else why.push(/Under/.test(q.budget)?"budget below the listing":"budget above the listing");
+ if(/just looking/i.test(q.purpose))p--;return[p>=5?"hot":p>=3?"warm":"cold",why]}
+c.on((raw,t)=>{
+ if(t==="start again"){start();return}
+ if(has(t,["agent","human","call me","person"])&&f.st<5){c.bot("Sure. An agent will call you within 15 minutes. Is this number the best one?");q.call=true;return}
+ if(f.st<4){q[Q[f.st][0]]=raw;f.st++;if(f.st<4){c.bot(Q[f.st][1]);c.chips(Q[f.st][2]);return}
+  const [s]=rate();f.score=s;
+  if(s==="hot"){f.offer=[...slots(tz,{6:[10,18]},{day:6,n:2}),...slots(tz,{0:[10,18]},{day:0,n:1})].sort((a,b)=>a-b).slice(0,3);c.bot(`Thanks, that's really helpful. The JVC apartment is available to view. Could you make one of these?\n${f.offer.map((s,i)=>`${i+1}. ${fmt(s)}`).join("\n")}`);c.chips(f.offer.map((s,i)=>String(i+1)).concat(["Send similar homes"]));f.st=4;return}
+  c.bot(`Thanks, that's helpful. I'll send you 3 similar homes${/mortgage/i.test(q.fin)&&!/pre/i.test(q.fin)?" and a note from our mortgage adviser on what you could borrow":""}. Would you also like to see the JVC apartment?`);c.chips(["Book a viewing","Just send the homes"]);f.st=4;return}
+ if(f.st===4){const n=num(t);if(n&&f.offer&&f.offer[n-1]){q.next=`Viewing ${fmt(f.offer[n-1])}`;c.bot(`Booked ✅ Viewing on ${fmt(f.offer[n-1])} at the JVC apartment. Your agent will message you the day before with the building access details.`)}
+  else if(has(t,["book","view"])){f.offer=[...slots(tz,{6:[10,18]},{day:6,n:2}),...slots(tz,{0:[10,18]},{day:0,n:1})].sort((a,b)=>a-b).slice(0,3);c.bot(`These viewing times are free:\n${f.offer.map((s,i)=>`${i+1}. ${fmt(s)}`).join("\n")}`);c.chips(f.offer.map((s,i)=>String(i+1)));return}
+  else{q.next="Send 3 similar listings, follow up in 3 days";c.bot("Done. Three similar homes are on their way. Reply any time if one catches your eye.")}
+  const[s,why]=rate();$("prop-card").hidden=false;$("prop-out").innerHTML=`<div class="scroll"><table><tr><th>Lead</th><td>Aisha (sample buyer)</td></tr><tr><th>Listing</th><td>${L.title}, ${L.price}</td></tr><tr><th>Purpose</th><td>${esc(q.purpose)}</td></tr><tr><th>Budget</th><td>${esc(q.budget)}</td></tr><tr><th>Timing</th><td>${esc(q.when)}</td></tr><tr><th>Paying</th><td>${esc(q.fin)}</td></tr><tr><th>Score</th><td><span class="tag ${s}">${s[0].toUpperCase()+s.slice(1)}</span> ${esc(why.join(", "))}</td></tr><tr><th>Next step</th><td>${esc(q.next)}</td></tr><tr><th>First reply</th><td>52 seconds after the enquiry</td></tr></table></div><p class="note">Hot leads also go straight to the agent on duty by WhatsApp.</p>`;
+  f.st=5;c.chips(["Start again"]);return}
+ c.bot("Anything else I can help with? Tap Start again to try another buyer.");c.chips(["Start again"])});
+start();
+}
+
+/* ---------- 5. Voice ---------- */
+{
+const RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+const SC={
+burst:{biz:"Copperline Plumbing & Heating",agent:"Ava",label:"Burst pipe, 11:42 PM",title:"Incoming call, 11:42 PM",lines:[
+["ai","Thanks for calling Copperline Plumbing and Heating, this is Ava. How can I help?"],
+["c","Hi, a pipe under my kitchen sink just burst and there's water everywhere."],
+["ai","I'm sorry, let's stop the water first. Do you know where your main shut-off valve is? It's usually near the water meter or where the pipe comes into the house."],
+["c","I think it's in the garage. Hang on… OK, I turned it. It's stopped."],
+["ai","Well done, that's the most important step. I can send our on-call plumber tonight. The after-hours call-out is 149 dollars, and the repair is quoted on site before any work starts. Would you like me to send someone?"],
+["c","Yes please."],
+["ai","What's the address, and the best number to reach you?"],
+["c","2418 Alder Creek Drive, and this number is fine. My name's Marcus."],
+["ai","Thanks, Marcus. I've paged our technician, and they'll call you within 15 minutes with an arrival time, usually within 90 minutes. I'm texting you a confirmation now. Anything else I can help with?"],
+["act","Paged the on-call technician · Sent confirmation text · Logged job in calendar"],
+["c","No, that's it. Thank you!"]],
+sum:[["Caller","Marcus (sample caller), this number"],["Issue","Burst pipe under kitchen sink, water now shut off"],["Urgency",'<span class="tag hot">Emergency</span>'],["Action","On-call technician paged at 11:44 PM"],["Quoted","After-hours call-out $149, repair quoted on site"],["Address","2418 Alder Creek Drive (made up)"]]},
+heater:{biz:"Copperline Plumbing & Heating",agent:"Ava",label:"Water heater quote",title:"Incoming call, 10:15 AM",lines:[
+["ai","Thanks for calling Copperline Plumbing and Heating, this is Ava. How can I help?"],
+["c","Hi, our water heater is about 12 years old and the water's only lukewarm. How much would a new one cost?"],
+["ai","At 12 years old, replacing it is often the better choice. Is it a tank or tankless, and do you know roughly how big it is?"],
+["c","A tank, I think 50 gallons. Gas."],
+["ai","For a 50-gallon gas tank, our installed price usually runs from 1,600 to 2,300 dollars, including removing the old one. A technician gives you a fixed quote on site, and the visit is free. Would you like to book it?"],
+["c","Sure, do you have anything Thursday morning?"],
+["ai","I have Thursday between 9 and 11 AM. Can I take your name and address?"],
+["c","Priya Nair, 77 Lantern Hill Lane."],
+["act","Checked calendar · Booked Thursday 9 to 11 AM · Sent confirmation text"],
+["ai","You're booked, Priya, Thursday between 9 and 11 in the morning. The technician will text when they're on the way. Anything else?"],
+["c","No, that's great, thanks."]],
+sum:[["Caller","Priya Nair (sample caller)"],["Job","Replace 50-gallon gas tank water heater, about 12 years old"],["Urgency",'<span class="tag warm">Quote</span>'],["Booked","Free estimate, Thursday 9 to 11 AM"],["Quoted","Usual range $1,600 to $2,300 installed"],["Value","Likely job worth about $2,000"]]},
+move:{biz:"Copperline Plumbing & Heating",agent:"Ava",label:"Reschedule a visit",title:"Incoming call, 6:05 PM",lines:[
+["ai","Thanks for calling Copperline Plumbing and Heating, this is Ava. How can I help?"],
+["c","Hi, I have a drain cleaning booked tomorrow afternoon but I can't be home. Can I move it?"],
+["ai","Of course. Can I have the name on the booking?"],
+["c","Daniel Ortiz."],
+["act","Found booking · Tomorrow 2 to 4 PM · Drain cleaning"],
+["ai","I see it, Daniel, tomorrow between 2 and 4 PM. I can do Friday between 8 and 10 AM or Saturday between 10 and 12. Which works?"],
+["c","Friday morning please."],
+["act","Moved booking · Released tomorrow's slot · Sent new confirmation text"],
+["ai","Done, you're now booked for Friday between 8 and 10 AM, and I've texted you the new time. Anything else?"],
+["c","That's all, thanks."]],
+sum:[["Caller","Daniel Ortiz (sample caller)"],["Request","Move drain cleaning"],["Urgency",'<span class="tag cold">Routine</span>'],["Changed","From tomorrow 2 to 4 PM to Friday 8 to 10 AM"],["Freed","Tomorrow 2 to 4 PM, offered to the waiting list"],["Staff time","None, handled start to finish"]]},
+dental:{biz:"Harbor Smile Dental",agent:"Sara",label:"New dental patient",title:"Incoming call, 7:52 PM",lines:[
+["ai","Thank you for calling Harbor Smile Dental, this is Sara. How can I help?"],
+["c","Hi, I'd like to book a check-up. I'm a new patient."],
+["ai","Welcome! A check-up and cleaning is 350 dirhams and takes about 45 minutes. Do you have dental insurance?"],
+["c","Yes, through my company."],
+["ai","Great, we accept most UAE insurance cards, so please bring your card and Emirates ID. I have Thursday at half past five or Saturday at eleven. Which suits you?"],
+["c","Saturday at eleven, please."],
+["ai","Lovely. Can I take your full name?"],
+["c","Ayesha Rahman."],
+["act","Checked calendar · Booked Saturday 11:00 AM · Sent WhatsApp confirmation"],
+["ai","You're booked, Ayesha, Saturday at 11 AM. I've sent the details and parking information to your WhatsApp. Is there anything else I can help with?"],
+["c","No, that's perfect. Thank you!"]],
+sum:[["Caller","Ayesha Rahman (sample caller)"],["Request","New patient check-up and cleaning"],["Urgency",'<span class="tag ok">New patient</span>'],["Booked","Saturday 11:00 AM"],["Insurance","Company insurance, card and Emirates ID to bring"],["Sent","WhatsApp confirmation with parking details"]]}};
+let cur="burst",run=0,timer=null,sec=0,waveT=null;
+const scen=$("v-scen"),tr=$("v-tr"),play=$("v-play"),vox=$("speak-on"),clk=$("v-clock"),orb=$("v-orb"),who=$("v-who"),wave=$("v-wave"),prog=$("v-prog");
+const synth="speechSynthesis" in window?window.speechSynthesis:null;
+if(!synth){vox.checked=false;vox.closest("label").hidden=true}
+wave.innerHTML=Array.from({length:32},()=>"<i></i>").join("");const bars=[...wave.children];
+scen.innerHTML=Object.entries(SC).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${esc(v.label)}</button>`).join("");
+function talk(kind,name){orb.className="orb"+(kind?" "+kind:"");who.textContent=name||"";clearInterval(waveT);bars.forEach(b=>{b.style.height="4px"});if(!kind||RM)return;
+ bars.forEach(b=>{b.style.background=kind==="c"?"var(--acc2)":"var(--acc)"});waveT=setInterval(()=>bars.forEach((b,i)=>{b.style.height=(4+Math.random()*22*Math.sin(Math.PI*(i+.5)/bars.length))+"px"}),110)}
+function reset(){run++;clearInterval(timer);sec=0;clk.textContent="00:00";try{synth&&synth.cancel()}catch(e){}talk(null,"Ready");prog.style.width="0";
+ tr.innerHTML=`<p class="note" style="text-align:center">Press Play call to hear how ${esc(SC[cur].agent)} handles it.</p>`;$("v-title").textContent=SC[cur].title;$("v-biz").textContent=SC[cur].biz;play.textContent="Play call";$("voice-card").hidden=true}
+scen.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;[...scen.children].forEach(x=>x.setAttribute("aria-pressed",x===b));reset()});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function voices(){const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));const f=vs.find(v=>/female|samantha|zira|aria|jenny|susan|serena|karen|moira|tessa|google uk english female/i.test(v.name))||vs[0];const m=vs.find(v=>v!==f&&/male|daniel|david|alex|guy|ryan|fred|google uk english male/i.test(v.name))||vs.find(v=>v!==f)||f;return[f,m]}
+function speak(txt,k){return new Promise(r=>{let done=false;const end=()=>{if(!done){done=true;r()}};try{const u=new SpeechSynthesisUtterance(txt),[f,m]=voices();const v=k==="ai"?f:m;if(v)u.voice=v;u.pitch=k==="ai"?1.08:.92;u.rate=1.02;u.onend=end;u.onerror=end;synth.speak(u);setTimeout(end,txt.length*95+3000)}catch(e){end()}})}
+async function go(){const id=++run,L=SC[cur].lines,ag=SC[cur].agent;tr.innerHTML="";$("voice-card").hidden=true;play.textContent="Stop";sec=0;clearInterval(timer);
+ timer=setInterval(()=>{sec++;clk.textContent=`${String(sec/60|0).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`},1000);
+ for(let i=0;i<L.length;i++){const[k,txt]=L[i];if(id!==run)return;prog.style.width=(100*(i+1)/L.length)+"%";
+  const d=document.createElement("div");d.className="ln "+(k==="ai"?"ai":k==="act"?"act":"");d.innerHTML=(k==="act"?"":`<span>${k==="ai"?esc(ag)+", AI receptionist":"Caller"}</span>`)+esc(txt);tr.append(d);tr.scrollTop=tr.scrollHeight;
+  if(k==="act"){talk(null,"Working in the background");await wait(1100);continue}
+  talk(k==="ai"?"ai":"c",k==="ai"?ag+" is speaking":"Caller is speaking");
+  if(vox.checked&&synth)await speak(txt,k);else await wait(Math.min(3400,800+txt.length*24))}
+ if(id!==run)return;clearInterval(timer);talk(null,"Call ended");play.textContent="Play again";const d=document.createElement("div");d.className="ln act";d.textContent="Call ended · Summary sent to the owner";tr.append(d);tr.scrollTop=tr.scrollHeight;
+ $("voice-card").hidden=false;$("v-copied").textContent="";$("voice-out").innerHTML=`<div class="scroll"><table>${SC[cur].sum.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}<tr><th>Length</th><td>${clk.textContent}</td></tr></table></div><p class="note">Sent by text and email the moment the call ended. The live version adds the recording and full transcript.</p>`}
+play.addEventListener("click",()=>{if(play.textContent==="Stop"){reset();return}go()});
+$("v-copy").addEventListener("click",()=>{const t=SC[cur].biz+" (sample call)\n\n"+SC[cur].lines.map(([k,x])=>k==="act"?"["+x+"]":(k==="ai"?SC[cur].agent+" (AI)":"Caller")+": "+x).join("\n");
+ const ok=()=>{$("v-copied").textContent="Copied"},no=()=>{$("v-copied").textContent="Copy isn't allowed here. Select the transcript above instead."};try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}});
+if(synth&&synth.getVoices().length===0&&"onvoiceschanged" in synth)synth.onvoiceschanged=()=>{};
+reset();
+}
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll(".tabs button")],H={salon:"salon",dental:"dental-reminders",travel:"travel",property:"property",voice:"voice"};
+function show(v){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v))}
+tabs.forEach(b=>b.addEventListener("click",()=>{show(b.dataset.v);history.replaceState(null,"","#"+H[b.dataset.v])}));
+function fromHash(){const k=Object.keys(H).find(k=>"#"+H[k]===location.hash);if(k)show(k)}
+fromHash();addEventListener("hashchange",fromHash);
+}
+</script>
+
+</body>
+</html>

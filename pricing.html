@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services and prices</title>
+<meta name="description" content="A one-page services and price sheet for a freelance developer who builds AI WhatsApp receptionists, websites with AI chat, and lead follow-up automations for small businesses. Shows three packages per service, add-ons, monthly care, how a project runs and a launch offer. Dark space background with frosted glass panels and green accents.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05080a;--ink:#eef4f2;--soft:#9aaba7;--dim:#6b7c78;--glass:rgba(22,32,34,.55);--edge:rgba(255,255,255,.11);--acc:#3fe0b3;--g:#3fe0b3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.topbar{position:sticky;top:12px;z-index:20;padding:0 12px}
+.topbar .gl{display:flex;align-items:center;gap:16px;padding:8px 8px 8px 16px;border-radius:16px;max-width:1000px;margin:0 auto;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;color:var(--ink)}
+.brand i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:600 13px "Geist Mono",monospace;font-style:normal;background:radial-gradient(circle at 30% 30%,#7cf5d2,#127a5f);color:#02150f}
+.cta{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:12px;background:var(--acc);color:#03241a;font-weight:600;font-size:15px;text-decoration:none}
+.top{padding:44px 16px 12px}
+.w{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:500;letter-spacing:-.02em}
+.top p{margin:0;color:var(--soft);max-width:640px;font-size:18px}
+main{padding:12px 16px 60px}
+h2{font-size:24px;margin:40px 0 14px;line-height:1.15;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pk{border:1px solid var(--edge);border-radius:18px;padding:20px;display:flex;flex-direction:column;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.pk.best{border-color:rgba(63,224,179,.6);box-shadow:0 0 40px rgba(63,224,179,.15)}
+.pk h3{margin:0;font-size:18px;font-weight:600}.pk .p{font-size:36px;font-weight:500;color:var(--acc);margin:4px 0;letter-spacing:-.02em}
+.pk ul{margin:8px 0 0;padding-left:18px;color:var(--soft)}.pk li{margin:4px 0}
+.pk small{color:var(--dim);margin-top:auto;padding-top:12px;font-family:"Geist Mono",monospace}
+.tag{font:500 12px "Geist Mono",monospace;color:var(--acc);border:1px solid rgba(63,224,179,.4);border-radius:8px;padding:2px 8px;align-self:flex-start;margin-bottom:8px}
+.rows{border:1px solid var(--edge);border-radius:18px;padding:4px 20px;background:var(--glass)}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 0;border-bottom:1px solid var(--edge)}.row:last-child{border-bottom:0}.row b{font-weight:500;color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}}
+.st{background:var(--glass);border:1px solid var(--edge);border-radius:16px;padding:16px;color:var(--soft)}.st b{display:block;color:var(--ink);font-size:18px;font-weight:500;margin-bottom:4px}
+.offer{margin-top:32px;border:1px solid rgba(63,224,179,.45);background:linear-gradient(135deg,rgba(63,224,179,.16),rgba(22,32,34,.6));border-radius:20px;padding:24px}
+.offer h2{margin:0 0 6px}.offer p{margin:0;color:var(--soft)}
+.note{font-size:14px;color:var(--dim);margin-top:20px}
+.wa-fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#04210f;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 6px rgba(37,211,102,.15)}
+.wa-fab svg{width:30px;height:30px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media print{body{background:#fff;color:#000}#stars,.topbar,.wa-fab{display:none}}
+
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="topbar"><div class="gl"><a class="brand" href="index.html"><i>SD</i>Sufian Dildar</a><a class="cta" href="index.html#contact">Get a free demo</a></div></div>
+<header class="top"><div class="w">
+<h1>AI that answers your customers and books them in</h1>
+<p>WhatsApp receptionists, websites with AI chat and lead follow-ups for small businesses. Built and looked after by Sufian Dildar, web and AI developer.</p>
+</div></header>
+<main><div class="w">
+
+<h2>WhatsApp AI receptionist</h2>
+<div class="grid" id="wa"></div>
+
+<h2>Website with AI chat</h2>
+<div class="grid" id="web"></div>
+
+<h2>Add-ons and monthly care</h2>
+<div class="rows" id="add"></div>
+
+<h2>How a project runs</h2>
+<div class="steps" id="steps"></div>
+
+<section class="offer">
+<h2>Launch offer for the first 3 businesses</h2>
+<p>Get the Standard package at the Starter price, in return for an honest review and permission to show the work. You see a working demo built for your business before you pay anything.</p>
+</section>
+
+<p class="note">Prices in US dollars. WhatsApp's own per-message fee (set by Meta, by country) and AI usage costs, usually a few dollars a month for a small business, are paid by the business directly. Ask for the live demo.</p>
+</div></main>
+<a class="wa-fab" href="https://wa.me/923339376983" aria-label="Chat with Sufian on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></a>
+<script>
+(()=>{const c=document.getElementById("stars"),x=c.getContext&&c.getContext("2d");if(!x)return;const R=Math.min(2,devicePixelRatio||1);function draw(){c.width=innerWidth*R;c.height=innerHeight*R;x.fillStyle="#05080a";x.fillRect(0,0,c.width,c.height);const g=x.createRadialGradient(c.width*.6,c.height*.2,0,c.width*.6,c.height*.2,c.width*.7);g.addColorStop(0,"rgba(40,70,70,.28)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,c.width,c.height);let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<Math.min(450,innerWidth*innerHeight/2800);i++){x.globalAlpha=.15+r()*.6;x.fillStyle="#fff";const z=r()<.06?1.6:.8;x.fillRect(r()*c.width,r()*c.height,z*R,z*R)}x.globalAlpha=1}draw();addEventListener("resize",draw)})();
+</script>
+<script>
+{
+const wa=[["Starter","$149",["Answers questions from your own information","Your WhatsApp Business number","English plus 1 language","7 days of fixes"],"Ready in 4 days"],
+["Standard","$349",["Everything in Starter","Books into Google Calendar or Calendly","Hands the chat to you when needed","Every lead saved in Google Sheets"],"Ready in 6 days",1],
+["Premium","$699",["Everything in Standard","Same assistant as chat on your website","Reminders and follow-up messages","Lead dashboard, 30 days of support"],"Ready in 10 days"]];
+const web=[["Starter","$249",["One-page, phone-first website","AI chat trained on your business","Enquiries sent to your email"],"Ready in 5 days"],
+["Standard","$599",["Up to 5 pages","Online booking","AI chat and lead capture to Google Sheets"],"Ready in 8 days",1],
+["Premium","$1,199",["Full website","Plus the WhatsApp AI receptionist","Plus automatic email follow-ups"],"Ready in 14 days"]];
+const add=[["Lead follow-up emails: instant AI reply plus 2 follow-ups","$150 to $300"],["AI voice receptionist that answers phone calls","from $400 setup"],["Extra language","$40"],["Monthly care: updates, monitoring, small changes","$79 to $199 a month"]];
+const steps=[["1","Short call","You tell me your services, prices, hours and common questions."],["2","Your demo","Within 48 hours you try a working version with your name on it."],["3","Go live","I connect your WhatsApp, calendar and sheet, and test it with you."],["4","Look after","I watch the first conversations and fine-tune the answers."]];
+const card=([n,p,items,t,best])=>`<div class="pk${best?" best":""}">${best?'<span class="tag">Most chosen</span>':""}<h3>${n}</h3><div class="p">${p}</div><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul><small>${t}</small></div>`;
+document.getElementById("wa").innerHTML=wa.map(card).join("");
+document.getElementById("web").innerHTML=web.map(card).join("");
+document.getElementById("add").innerHTML=add.map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join("");
+document.getElementById("steps").innerHTML=steps.map(([n,h,t])=>`<div class="st"><b>${n}. ${h}</b>${t}</div>`).join("");
+}
+</script>
+</body>
+</html>
